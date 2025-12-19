@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Warta Travel — Portal Berita & Panduan Wisata</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #ff6b6b;
+      --muted: #6b7280;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.45;
+      margin: 0;
+      background: var(--bg);
+      color: #0f172a;
+      scroll-behavior: smooth;
+    }
+    a { color: inherit; text-decoration: none; cursor: pointer; }
+    header {
+      background: #fff;
+      box-shadow: 0 1px 8px rgba(15,23,42,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #ff9a9a);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700;
+    }
+    nav ul { display: flex; gap: 14px; align-items: center; list-style: none; padding: 0; margin: 0; }
+    nav li a { padding: 6px 10px; border-radius: 6px; transition: background .2s; }
+    nav li a:hover, nav li a.active { background: var(--accent); color: #fff; }
+    .search { display: flex; align-items: center; background: #f1f5f9; padding: 8px 12px; border-radius: 999px; }
+    .search input { border: 0; background: transparent; outline: none; width: 180px; }
+    section { scroll-margin-top: 100px; }
+    .hero { display: grid; grid-template-columns: 1fr 360px; gap: 24px; padding: 28px 0; }
+    .hero-card {
+      background: #fff; padding: 28px; border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+    }
+    .hero-card h1 { font-size: 28px; margin-bottom: 8px; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .featured-img {
+      width: 100%; height: 220px; object-fit: cover;
+      border-radius: 12px; margin-top: 16px; cursor: pointer;
+      transition: opacity .2s;
+    }
+    .featured-img:hover { opacity: .85; }
+    .grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; margin-top: 24px; }
+    .card {
+      background: #fff; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+      transition: transform .2s ease;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card img { width: 100%; height: 240px; object-fit: cover; cursor: pointer; transition: opacity .2s; }
+    .card img:hover { opacity: .85; }
+    .card-content { padding: 16px; }
+    .card-content h3 { margin: 0 0 8px; }
+    .card-content p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .sidebar { background: #fff; padding: 18px; border-radius: 12px; height: 100%; }
+    .popular li { padding: 8px 0; border-bottom: 1px dashed #eef2f7; list-style: none; }
+    .popular a { display: block; color: #0f172a; transition: color .2s; }
+    .popular a:hover { color: var(--accent); }
+    footer { padding: 28px 0; color: var(--muted); font-size: 14px; text-align: center; }
+
+    /* Modal Popup */
+    .modal {
+      display: none; position: fixed; z-index: 100;
+      left: 0; top: 0; width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-content {
+      background: #fff; border-radius: 12px; max-width: 800px; width: 100%;
+      padding: 20px; text-align: center; position: relative;
+      animation: fadeIn .3s ease;
+    }
+    .modal-content img { max-width: 100%; border-radius: 12px; margin-bottom: 12px; }
+    .modal-content p { color: #334155; font-size: 15px; }
+    .close-btn {
+      position: absolute; top: 10px; right: 16px;
+      font-size: 24px; color: #666; cursor: pointer; font-weight: bold;
+    }
+    @keyframes fadeIn { from {opacity: 0; transform: scale(0.9);} to {opacity: 1; transform: scale(1);} }
+    @media (max-width:980px){.hero{grid-template-columns:1fr;}.grid{grid-template-columns:1fr}.search input{width:120px}}
+    @media (max-width:640px){.search input{display:none}.container{padding:16px}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <div class="logo">WT</div>
+      <div>
+        <div style="font-weight:700">Warta Travel</div>
+        <div style="font-size:12px;color:var(--muted)">Berita & Panduan Wisata</div>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home" class="active" id="menu-home" onclick="setActiveMenu('home')">Home</a></li>
+        <li><a href="#destinasi" id="menu-destinasi" onclick="setActiveMenu('destinasi')">Destinasi</a></li>
+        <li><a href="#tips" id="menu-tips" onclick="setActiveMenu('tips')">Tips</a></li>
+        <li><a href="#review" id="menu-review" onclick="setActiveMenu('review')">Review</a></li>
+        <li><a href="#about" id="menu-about" onclick="setActiveMenu('about')">Tentang</a></li>
+      </ul>
+    </nav>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:.6">
+        <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6"></circle>
+      </svg>
+      <input id="searchInput" placeholder="Cari artikel..." />
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-card">
+      <div class="meta">Diperbarui • 17 Oktober 2025</div>
+      <h1>Menjelajahi Keindahan Kepulauan Raja Ampat</h1>
+      <p class="meta">Oleh: Hafiez Nur Afrianto • 8 menit baca</p>
+      <img class="featured-img" src="https://wallpapercave.com/wp/wp4190819.jpg" alt="Raja Ampat" data-desc="Raja Ampat, surga bawah laut dengan ribuan spesies ikan dan karang warna-warni.">
+      <p style="margin-top:12px;color:#334155">Raja Ampat dikenal sebagai surga bawah laut dunia dengan ribuan spesies ikan dan karang warna-warni. Destinasi ini adalah kebanggaan Indonesia yang telah mendunia.</p>
+    </div>
+
+    <aside class="sidebar">
+      <h3 style="margin-top:0">Populer</h3>
+      <ul class="popular">
+        <li><a href="#bali"><strong>Pantai Tersembunyi di Bali</strong><div class="meta">12.5k pembaca</div></a></li>
+        <li><a href="#backpacking"><strong>Backpacking Hemat ke Asia Tenggara</strong><div class="meta">9.2k pembaca</div></a></li>
+        <li><a href="#solo"><strong>Tips Aman Traveling Solo</strong><div class="meta">7.1k pembaca</div></a></li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- ARTIKEL POPULER DETAIL -->
+   <section id="  <!-- DESKRIPSI RAJA AMPAT -->
+  <section id="rajaampat" style="margin-top:60px">
+    <h2>Tentang Raja Ampat</h2>
+    <p style="color:#334155;line-height:1.7;">
+        Raja Ampat terletak di ujung barat Pulau Papua, Indonesia. Wilayah ini terdiri dari lebih dari 1.500 pulau kecil, atol, dan gundukan karang yang mengelilingi empat pulau utama: Waigeo, Batanta, Salawati, dan Misool. 
+      Dikenal sebagai salah satu tempat menyelam terbaik di dunia, Raja Ampat menyimpan kekayaan biota laut luar biasa dengan lebih dari 500 spesies karang dan ribuan jenis ikan tropis. 
+      Selain keindahan bawah lautnya, pemandangan di atas permukaan juga menakjubkan—tebing karst yang menjulang, air laut bergradasi biru toska, dan budaya lokal yang hangat menjadikan Raja Ampat destinasi impian para traveler dan fotografer dunia.
+    </p>
+    <p style="color:#334155;line-height:1.7;">
+      Waktu terbaik untuk berkunjung ke Raja Ampat adalah antara bulan Oktober hingga April, ketika laut tenang dan visibilitas bawah air sedang optimal. 
+      Bagi para pecinta alam, mengunjungi Raja Ampat bukan sekadar liburan, melainkan perjalanan spiritual untuk menyatu dengan keindahan alam Indonesia yang sesungguhnya.
+    </p>
+  </section>
+  <section id="artikel" style="margin-top:60px">
+    <h2>Artikel Populer</h2>
+
+    <article id="bali" style="background:#fff;padding:20px;border-radius:12px;margin-bottom:20px;box-shadow:0 4px 12px rgba(15,23,42,0.05)">
+      <h3>Pantai Tersembunyi di Pulau Bali</h3>
+      <p style="color:#334155">Meski terkenal ramai, Bali masih menyimpan surga tersembunyi seperti Pantai Nyang Nyang di Uluwatu dan Green Bowl di Kutuh. Aksesnya menantang tapi sebanding dengan pemandangan biru jernih dan pasir putih yang tenang. Datanglah pagi hari agar kamu bisa menikmati suasana alami tanpa keramaian.</p>
+    </article>
+
+    <article id="backpacking" style="background:#fff;padding:20px;border-radius:12px;margin-bottom:20px;box-shadow:0 4px 12px rgba(15,23,42,0.05)">
+      <h3>Backpacking Hemat ke Asia Tenggara</h3>
+      <p style="color:#334155">Menjelajahi Asia Tenggara tak harus mahal. Dengan bujet terjangkau, kamu bisa berpetualang dari Thailand, Vietnam, hingga Malaysia. Pilih hostel murah, nikmati kuliner kaki lima, dan gunakan transportasi umum lintas negara untuk pengalaman otentik dan ramah di kantong.</p>
+    </article>
+
+    <article id="solo" style="background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 12px rgba(15,23,42,0.05)">
+      <h3>Tips Aman Traveling Solo</h3>
+      <p style="color:#334155">Bepergian sendiri memberi kebebasan luar biasa, tapi tetap utamakan keamanan. Simpan dokumen penting secara digital, hindari tempat sepi saat malam, dan gunakan aplikasi pelacak lokasi untuk keluarga. Solo traveling adalah kesempatan mengenal diri lebih dalam sambil menjelajahi dunia.</p>
+    </article>
+  </section>
+
+  <!-- DESTINASI -->
+  <section id="destinasi" style="margin-top:60px">
+    <h2>Destinasi Populer</h2>
+    <p>Jelajahi berbagai tempat wisata menakjubkan di seluruh Indonesia! Dari pantai eksotis hingga pegunungan megah.</p>
+    <div class="grid">
+      <div class="card">
+        <img src="https://livingnomads.com/wp-content/uploads/2020/10/03/bali-travel-guide.jpg" alt="Bali" data-desc="Bali menawarkan pantai berpasir putih dan budaya yang memikat.">
+        <div class="card-content">
+          <h3>Bali — Pulau Dewata</h3>
+          <p>Pulau yang menjadi tempat tinggal para dewa dewi dalam ajaran agama Hindu.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://wallpaperaccess.com/full/118592.jpg" alt="Raja Ampat" data-desc="Raja Ampat, destinasi diving terbaik di dunia.">
+        <div class="card-content">
+          <h3>Raja Ampat — Surga Bawah Laut</h3>
+          <p>Kepulauan Raja Ampat di Papua Barat adalah salah satu lokasi diving terbaik di dunia.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images6.alphacoders.com/378/thumb-1920-378352.jpg" alt="Gunung Bromo" data-desc="Gunung Bromo, sunrise paling legendaris di Indonesia.">
+        <div class="card-content">
+          <h3>Gunung Bromo — Sunrise Legendaris</h3>
+          <p>Sunrise Legendaris Tanah Jawa.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://wallpapercave.com/wp/wp10223739.jpg" alt="Labuan Bajo" data-desc="Labuan Bajo, gerbang menuju Pulau Komodo.">
+        <div class="card-content">
+          <h3>Labuan Bajo — Gerbang Menuju Komodo</h3>
+          <p>Labuan Bajo menawarkan panorama Pulau Padar, Pink Beach, dan habitat asli komodo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips" style="margin-top:60px">
+    <h2>Tips Traveling</h2>
+    <ul style="line-height:1.8;color:#334155;">
+      <li><strong>Kemas barang seperlunya.</strong> Pilih pakaian ringan dan multifungsi.</li>
+      <li><strong>Cek cuaca sebelum berangkat.</strong> Persiapkan perlengkapan sesuai kondisi.</li>
+      <li><strong>Bawa obat-obatan pribadi.</strong> Terutama jika bepergian jauh.</li>
+      <li><strong>Gunakan asuransi perjalanan.</strong> Untuk keamanan tambahan.</li>
+      <li><strong>Hormati budaya lokal.</strong> Tunjukkan sopan santun saat berinteraksi.</li>
+    </ul>
+  </section>
+
+  <!-- REVIEW -->
+  <section id="review" style="margin-top:60px">
+    <h2>Review Traveler</h2>
+    <div class="grid">
+      <div class="card"><div class="card-content"><h3>Rina — Liburan ke Bali</h3><p>“Pantainya luar biasa! Ubud tenang, cocok untuk healing dan menikmati budaya.”</p></div></div>
+      <div class="card"><div class="card-content"><h3>Dimas — Pendakian Bromo</h3><p>“Sunrise dari Penanjakan itu magis banget. Udara dingin tapi pemandangannya luar biasa.”</p></div></div>
+      <div class="card"><div class="card-content"><h3>Lina — Diving di Raja Ampat</h3><p>“Airnya sebening kaca! Rasanya seperti masuk ke dunia lain dengan karang warna-warni.”</p></div></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" style="margin-top:60px">
+    <h2>Tentang Warta Travel</h2>
+   <section id="about" style="margin-top:60px">
+  <h2>Tentang Warta Travel</h2>
+  <p style="color:#334155;line-height:1.7;">
+    <strong>Warta Travel</strong> adalah portal berita dan panduan wisata Indonesia yang menyajikan informasi terkini seputar destinasi terbaik di Nusantara dan dunia. 
+    Kami hadir untuk membantu para traveler, pecinta alam, dan pencari petualangan menemukan inspirasi perjalanan yang autentik, informatif, dan menyenangkan.
+  </p>
+  <p style="color:#334155;line-height:1.7;">
+    Melalui artikel, ulasan, dan tips perjalanan, Warta Travel memberikan panduan lengkap mulai dari rekomendasi tempat wisata tersembunyi, budaya lokal yang unik, hingga tips hemat untuk liburan berkualitas. 
+    Setiap konten dikurasi dengan hati oleh tim penulis dan fotografer yang mencintai keindahan alam serta keberagaman Indonesia.
+  </p>
+  <p style="color:#334155;line-height:1.7;">
+    Kami percaya bahwa perjalanan bukan sekadar berpindah tempat, melainkan cara untuk memperkaya diri dan mengenal dunia lebih dalam. 
+    Bersama <strong>Warta Travel</strong>, jadikan setiap langkahmu sebagai cerita baru yang menginspirasi.
+  </p>
+</section>
+
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal" id="imgModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <img id="modalImg" src="" alt="">
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="container">© 2025 Warta Travel • Semua hak dilindungi</div>
+</footer>
+
+<script>
+// === Fungsi untuk menandai menu aktif ===
+function setActiveMenu(menu) {
+  // Hapus semua status aktif
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  // Tambahkan status aktif ke menu yang diklik
+  const target = document.getElementById('menu-' + menu);
+  if (target) target.classList.add('active');
+}
+
+// === Auto aktif saat scroll (opsional tapi keren) ===
+window.addEventListener('scroll', () => {
+  const sections = document.querySelectorAll('section[id]');
+  let scrollY = window.scrollY + 120; // offset
+  sections.forEach(sec => {
+    const sectionTop = sec.offsetTop;
+    const sectionHeight = sec.offsetHeight;
+    const id = sec.getAttribute('id');
+    const menuLink = document.getElementById('menu-' + id);
+    if (menuLink && scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      menuLink.classList.add('active');
+    }
+  });
+});
+
+// === Modal (Popup Gambar) ===
+const modal = document.getElementById('imgModal');
+const modalImg = document.getElementById('modalImg');
+const modalDesc = document.getElementById('modalDesc');
+
+// Tambahkan event listener ke semua gambar di konten utama
+document.querySelectorAll('.featured-img, .card img').forEach(img => {
+  img.addEventListener('click', () => {
+    modal.style.display = 'flex';
+    modalImg.src = img.src;
+    modalImg.alt = img.alt;
+    modalDesc.textContent = img.dataset.desc || img.alt;
+  });
+});
+
+// Tutup modal
+function closeModal() {
+  modal.style.display = 'none';
+}
+
+// Tutup modal jika klik area luar konten
+window.onclick = function(e) {
+  if (e.target === modal) closeModal();
+};
+</script>
